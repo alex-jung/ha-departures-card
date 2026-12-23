@@ -84,6 +84,7 @@ describe("DataParser", () => {
       };
 
       expect(() => DataParser.getParser(entity)).toThrow("No valid data parser found!");
+      expect(() => DataParser.getParser(entity, "da")).toThrow("Ingen understøttet datakilde fundet!");
     });
 
     it("should throw EntityNotAvailable", () => {
@@ -97,6 +98,7 @@ describe("DataParser", () => {
       };
 
       expect(() => DataParser.getParser(entity)).toThrow("Entity is not available!");
+      expect(() => DataParser.getParser(entity, "da")).toThrow("Entiteten er ikke tilgængelig!");
     });
 
     describe("ParserHaDepartures", () => {

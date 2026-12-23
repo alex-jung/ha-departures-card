@@ -129,12 +129,12 @@ export class DeparturesCardEditor extends LitElement implements LovelaceCardEdit
           mode: "box",
           options: [
             {
-              label: "Vertical",
+              label: localize({ name: "orientationOptions.vertical" }),
               value: CardOrientation.VERTICAL,
               description: localize({ name: "cardOrientationVerticalDescription" }),
             },
             {
-              label: "Horizontal",
+              label: localize({ name: "orientationOptions.horizontal" }),
               value: CardOrientation.HORIZONTAL,
               description: localize({ name: "cardOrientationHorizontalDescription" }),
             },
@@ -150,39 +150,39 @@ export class DeparturesCardEditor extends LitElement implements LovelaceCardEdit
         select: {
           options: [
             {
-              label: "Basic",
+              label: localize({ name: "themeOptions.basic" }),
               value: CardTheme.BASIC,
             },
             {
-              label: "Black-White",
+              label: localize({ name: "themeOptions.black-white" }),
               value: CardTheme.BLACK_WHITE,
             },
             {
-              label: "Blue Ocean",
+              label: localize({ name: "themeOptions.blue-ocean" }),
               value: CardTheme.BLUE_OCEAN,
             },
             {
-              label: "Cappucino",
+              label: localize({ name: "themeOptions.cappucino" }),
               value: CardTheme.CAPPUCINO,
             },
             {
-              label: "Dark",
+              label: localize({ name: "themeOptions.dark" }),
               value: CardTheme.DARK,
             },
             {
-              label: "Forest",
+              label: localize({ name: "themeOptions.forest" }),
               value: CardTheme.FOREST,
             },
             {
-              label: "Mint",
+              label: localize({ name: "themeOptions.mint" }),
               value: CardTheme.MINT,
             },
             {
-              label: "Nord",
+              label: localize({ name: "themeOptions.nord" }),
               value: CardTheme.NORD,
             },
             {
-              label: "Sunset",
+              label: localize({ name: "themeOptions.sunset" }),
               value: CardTheme.SUNSET,
             },
           ],
@@ -345,16 +345,16 @@ export class DeparturesCardEditor extends LitElement implements LovelaceCardEdit
         select: {
           options: [
             { value: "none", label: localize({ name: "noAnimation" }) },
-            { value: "bounce", label: "Bounce" },
-            { value: "flash", label: "Flash" },
-            { value: "shakeX", label: "Shake X" },
-            { value: "shakeY", label: "Shake Y" },
-            { value: "fadeIn", label: "Fade In" },
-            { value: "fadeOut", label: "Fade Out" },
-            { value: "zoomIn", label: "Zoom In" },
-            { value: "zoomOut", label: "Zoom Out" },
-            { value: "flipInX", label: "FlipIn X" },
-            { value: "flipOutX", label: "FlipOut X" },
+            { value: "bounce", label: localize({ name: "animationOptions.bounce" }) },
+            { value: "flash", label: localize({ name: "animationOptions.flash" }) },
+            { value: "shakeX", label: localize({ name: "animationOptions.shakeX" }) },
+            { value: "shakeY", label: localize({ name: "animationOptions.shakeY" }) },
+            { value: "fadeIn", label: localize({ name: "animationOptions.fadeIn" }) },
+            { value: "fadeOut", label: localize({ name: "animationOptions.fadeOut" }) },
+            { value: "zoomIn", label: localize({ name: "animationOptions.zoomIn" }) },
+            { value: "zoomOut", label: localize({ name: "animationOptions.zoomOut" }) },
+            { value: "flipInX", label: localize({ name: "animationOptions.flipInX" }) },
+            { value: "flipOutX", label: localize({ name: "animationOptions.flipOutX" }) },
           ],
           mode: "dropdown",
           default: "none",
@@ -498,7 +498,7 @@ export class DeparturesCardEditor extends LitElement implements LovelaceCardEdit
             .computeHelper=${this.computeHelperCallback}
             @value-changed=${this.configChanged}></ha-form>
           <div style="padding:0px 10px;">
-            <h4>Animation Preview</h4>
+            <h4>${localize("card.editor.animationPreview", lang)}</h4>
             ${this._renderAnimatePreview()}
           </div>
         </div>
@@ -658,6 +658,7 @@ export class DeparturesCardEditor extends LitElement implements LovelaceCardEdit
   }
 
   private _renderAnimatePreview() {
+    const lang = this.hass?.locale?.language;
     const theme = this._config?.theme ?? CardTheme.BASIC;
     const animation = this._config?.departureAnimation ?? "none";
     const animateLine = this._config?.animateLine ?? false;
@@ -695,7 +696,7 @@ export class DeparturesCardEditor extends LitElement implements LovelaceCardEdit
         <div class="splide-root" id="content-background" theme=${theme}>
           <div class="departure-line arriving delayed" theme=${theme} style="grid-template-columns:50px 1fr 70px 30px; margin-bottom:10px;">
             <div class="cell-line">U1</div>
-            <div class="cell-destination">Airport</div>
+            <div class="cell-destination">${localize("card.editor.previewAirport", lang)}</div>
             <div>
               <div class="cell-time-diff"><ha-icon icon=${icon}></ha-icon></div>
             </div>
@@ -703,7 +704,7 @@ export class DeparturesCardEditor extends LitElement implements LovelaceCardEdit
           </div>
           <div class="departure-line" theme=${theme} style="grid-template-columns:50px 1fr 70px 30px;">
             <div class="cell-line">54</div>
-            <div class="cell-destination">Center</div>
+            <div class="cell-destination">${localize("card.editor.previewCenter", lang)}</div>
             <div class="cell-time-diff">11:23</div>
             <div class="cell-delay" theme=${theme}></div>
           </div>

@@ -2,13 +2,14 @@ import { HassEntity } from "home-assistant-js-websocket";
 import { DepartureTime } from "./departure-time";
 import { EntityNotAvailable, UnsupportedEntityError } from "../exceptions";
 import { DbInfoEntityAttributes, HaDeparturesEntityAttributes } from "../types";
+import { localize } from "../locales/localize";
 
 export class DataParser {
-  public static getParser(entity: HassEntity): Parser {
+  public static getParser(entity: HassEntity, language?: string): Parser {
     let parser: Parser | null = null;
 
     if (entity.state === "unavailable") {
-      throw new EntityNotAvailable("Entity is not available!", entity.entity_id);
+      throw new EntityNotAvailable(localize("card.errors.entity-unavailable", language), entity.entity_id);
     }
 
     if (HaDeparturesEntityAttributes.TIMES in entity.attributes || HaDeparturesEntityAttributes.PLANNED_DEPARTURE_TIME in entity.attributes) {
@@ -20,7 +21,7 @@ export class DataParser {
 
       parser = new ParserDbInfoscreen(entity);
     } else {
-      throw new UnsupportedEntityError("No valid data parser found!", entity.entity_id);
+      throw new UnsupportedEntityError(localize("card.errors.unsupported-entity", language), entity.entity_id);
     }
 
     return parser;

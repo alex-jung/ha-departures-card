@@ -5,11 +5,16 @@ import es from "./es.json";
 import fr from "./fr.json";
 import lv from "./lv.json";
 import pl from "./pl.json";
+import da from "./da.json";
 
 export type Translations = typeof en;
-export type SupportedLanguages = "en" | "de" | "cs" | "es" | "fr" | "lv" | "pl";
+export type SupportedLanguages = "en" | "de" | "cs" | "es" | "fr" | "lv" | "pl" | "da";
 
-const translations: Record<SupportedLanguages, Translations> = {
+type PartialTranslations<T> = {
+  [K in keyof T]?: T[K] extends object ? PartialTranslations<T[K]> : T[K];
+};
+
+const translations: Record<SupportedLanguages, PartialTranslations<Translations>> = {
   en,
   de,
   cs,
@@ -17,6 +22,7 @@ const translations: Record<SupportedLanguages, Translations> = {
   fr,
   lv,
   pl,
+  da,
 };
 
 // Holt verschachtelten Wert (z. B. "user.greeting") aus Objekt

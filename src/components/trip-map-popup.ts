@@ -664,7 +664,11 @@ export class TripMapPopup extends LitElement {
     const legs: any[] = this._tripData.legs ?? [];
     if (!legs.length) return;
 
-    this._map = L.map(container);
+    this._map = L.map(container, { zoomControl: false });
+    L.control.zoom({
+      zoomInTitle: localize("card.popup.zoom-in", this.language),
+      zoomOutTitle: localize("card.popup.zoom-out", this.language),
+    }).addTo(this._map);
 
     this._addTileLayer(this._map);
 
