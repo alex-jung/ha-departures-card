@@ -6,6 +6,7 @@ import { DEFAULT_DEPARTURE_ROW_GAP, DEFAULT_DEPARTURE_ROW_HEIGHT, DEFAULT_DEPART
 import { customElement, state } from "lit/decorators.js";
 import { Layout } from "../data/layout";
 import { CardOrientation } from "../types";
+import { localize } from "../locales/localize";
 
 import cssText from "@splidejs/splide/dist/css/splide.min.css";
 
@@ -62,8 +63,8 @@ export class ContentList extends Content {
   protected updated(_changedProperties: PropertyValues): void {
     super.updated(_changedProperties);
 
-    if (_changedProperties.get("cardConfig")) {
-      console.debug("Card config has been changed, reinitialze splide.");
+    if (_changedProperties.get("cardConfig") || (_changedProperties.has("language") && _changedProperties.get("language") !== undefined)) {
+      console.debug("Card config or language has changed, reinitialize splide.");
       this._initializeScrollbackTimer();
       this._initializeSplide();
     }
@@ -183,6 +184,20 @@ export class ContentList extends Content {
       height: this._getContentHeight(),
       drag: true,
       wheel: true,
+      i18n: {
+        prev: localize("card.scroll.prev", this.language),
+        next: localize("card.scroll.next", this.language),
+        first: localize("card.scroll.first", this.language),
+        last: localize("card.scroll.last", this.language),
+        slideX: localize("card.scroll.slideX", this.language),
+        pageX: localize("card.scroll.pageX", this.language),
+        play: localize("card.scroll.play", this.language),
+        pause: localize("card.scroll.pause", this.language),
+        carousel: localize("card.scroll.carousel", this.language),
+        slide: localize("card.scroll.slide", this.language),
+        select: localize("card.scroll.select", this.language),
+        slideLabel: localize("card.scroll.slideLabel", this.language),
+      },
     };
 
     console.debug("Create new splide with following options", options);

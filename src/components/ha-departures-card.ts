@@ -16,7 +16,6 @@ import {
   DEFAULT_CARD_ICON,
   DEFAULT_CARD_ORIENTATION,
   DEFAULT_CARD_THEME,
-  DEFAULT_CARD_TITLE,
   DEFAULT_DEPARTURE_ANIMATION,
   DEFAULT_DEPARTURE_ANIMATION_DURATION,
   DEFAULT_DEPARTURE_ICON,
@@ -76,7 +75,7 @@ export class DeparturesCard extends LitElement {
   public static getStubConfig(hass: HomeAssistant): Record<string, unknown> {
     return {
       type: "custom:departures-card",
-      title: DEFAULT_CARD_TITLE,
+      title: localize("card.default-title", hass?.locale?.language),
       icon: DEFAULT_CARD_ICON,
       departuresToShow: DEFAULT_DEPARTURES_TO_SHOW,
       showCardHeader: DEFAULT_SHOW_CARD_HEADER,
@@ -100,7 +99,7 @@ export class DeparturesCard extends LitElement {
 
   public setConfig(config: Config) {
     if (!config) {
-      throw new Error("No configuration provided!");
+      throw new Error(localize("card.errors.no-configuration", this.hass?.locale?.language));
     }
 
     this.config = config;
@@ -131,7 +130,7 @@ export class DeparturesCard extends LitElement {
 
   public render() {
     const cardConfig = this.config || DeparturesCard.getStubConfig(this.hass);
-    const cardTitle = cardConfig.title ?? DEFAULT_CARD_TITLE;
+    const cardTitle = cardConfig.title ?? localize("card.default-title", this.hass?.locale?.language);
     const cardIcon = cardConfig.icon ?? DEFAULT_CARD_ICON;
 
     console.debug("Card configuration", cardConfig);

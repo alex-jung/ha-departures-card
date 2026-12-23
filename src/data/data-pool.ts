@@ -103,7 +103,7 @@ export class DepartureTimesPool {
       const state = hass.states[config.entity] as HassEntity;
 
       try {
-        const parser = DataParser.getParser(state);
+        const parser = DataParser.getParser(state, hass.locale?.language);
 
         this._createOrUpdateEntry(config, parser);
       } catch (e) {

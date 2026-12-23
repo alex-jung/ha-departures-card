@@ -19,7 +19,7 @@ A card to display departure times provided by [Departures](https://github.com/al
 - **Service alerts** - shown inline on the departure list and in detail in the popup
 - **Departure animations** - visual highlight when a vehicle is about to depart
 - **Two layouts** - vertical scrollable list or horizontal table view
-- **Multilanguage support** - English, German, Czech, Polish, Spanish, French, Latvian
+- **Multilanguage support** - English, German, Czech, Polish, Spanish, French, Latvian, Danish
 
 ---
 

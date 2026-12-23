@@ -76,7 +76,7 @@ export abstract class Content extends LitElement {
 
   public render(): TemplateResult {
     if (!this.cardConfig) {
-      return html`Card configuration is not available!`;
+      return html`${localize("card.errors.configuration-unavailable", this.language)}`;
     }
 
     if (!this.layout) {

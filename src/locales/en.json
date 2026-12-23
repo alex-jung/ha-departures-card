@@ -1,5 +1,6 @@
 {
   "card": {
+    "default-title": "Departures",
     "editor": {
       "title": "Card header text (optional)",
       "icon": "Card icon (optional)",
@@ -8,7 +9,22 @@
       "cardOrientation": "Card orientation",
       "cardOrientationVerticalDescription": "Show departures in a scrollable list",
       "cardOrientationHorizontalDescription": "Show departures in a table view (legacy  behavior)",
+      "orientationOptions": {
+        "vertical": "Vertical",
+        "horizontal": "Horizontal"
+      },
       "theme": "Card Theme",
+      "themeOptions": {
+        "basic": "Basic",
+        "black-white": "Black-White",
+        "blue-ocean": "Blue Ocean",
+        "cappucino": "Cappucino",
+        "dark": "Dark",
+        "forest": "Forest",
+        "mint": "Mint",
+        "nord": "Nord",
+        "sunset": "Sunset"
+      },
       "showListHeader": "Show list header",
       "showMapPopup": "Show map popup",
       "showScrollButtons": "Show scroll buttons",
@@ -39,6 +55,21 @@
       "departureAnimation": "Departure animation",
       "departureAnimationDuration": "Animation duration (ms)",
       "noAnimation": "None",
+      "animationOptions": {
+        "bounce": "Bounce",
+        "flash": "Flash",
+        "shakeX": "Shake X",
+        "shakeY": "Shake Y",
+        "fadeIn": "Fade In",
+        "fadeOut": "Fade Out",
+        "zoomIn": "Zoom In",
+        "zoomOut": "Zoom Out",
+        "flipInX": "FlipIn X",
+        "flipOutX": "FlipOut X"
+      },
+      "animationPreview": "Animation Preview",
+      "previewAirport": "Airport",
+      "previewCenter": "Center",
       "interactions-expandable": "Interactions",
       "entities-expandable": "Entities (required)",
       "addEntity": "Add entity",
@@ -87,8 +118,26 @@
       "estimated-time": "Estimated",
       "delay": "Delay"
     },
+    "scroll": {
+      "prev": "Previous slide",
+      "next": "Next slide",
+      "first": "Go to first slide",
+      "last": "Go to last slide",
+      "slideX": "Go to slide %s",
+      "pageX": "Go to page %s",
+      "play": "Start autoplay",
+      "pause": "Pause autoplay",
+      "carousel": "carousel",
+      "slide": "slide",
+      "select": "Select a slide to show",
+      "slideLabel": "%s of %s"
+    },
     "errors": {
-      "no-card-orientation-set": "Please set \"Card orientation\" option"
+      "no-card-orientation-set": "Please set \"Card orientation\" option",
+      "no-configuration": "No configuration provided!",
+      "configuration-unavailable": "Card configuration is not available!",
+      "entity-unavailable": "Entity is not available!",
+      "unsupported-entity": "No valid data parser found!"
     },
     "popup": {
       "next-stop-label": "Next stop",
@@ -100,7 +149,9 @@
       "vehicle-not-started": "Not started yet",
       "vehicle-arrived": "Already arrived",
       "vehicle-current": "In transit",
-      "platform-text": "Pl."
+      "platform-text": "Pl.",
+      "zoom-in": "Zoom in",
+      "zoom-out": "Zoom out"
     }
   }
 }
